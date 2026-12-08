@@ -16,9 +16,10 @@
     'foto'
     'texto';
   min-height: 100vh;
-  // dvh: acompanha a altura real da tela no celular, inclusive quando a barra
-  // de endereço some ao rolar (svh deixava uma faixa sobrando embaixo)
-  min-height: 100dvh;
+  // lvh: a tela inteira, inclusive a área atrás das barras do navegador.
+  // No Safari do iPhone a barra de pesquisa flutua por cima da página;
+  // com svh/dvh aparecia um pedaço da seção seguinte atrás dela.
+  min-height: 100lvh;
   background: $offwhite;
 
   @include tela(computador) {
