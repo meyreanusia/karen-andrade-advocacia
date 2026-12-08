@@ -44,6 +44,11 @@
         max(#{$margem}, calc((100vw - #{$largura-maxima}) / 2 + #{$margem}));
     }
 
+    // Tablet: mais respiro entre o menu e o título
+    @include tablet {
+      padding-top: calc(#{$cabecalho-computador} + 64px);
+    }
+
     @include tela(largo) {
       padding-right: 72px;
     }

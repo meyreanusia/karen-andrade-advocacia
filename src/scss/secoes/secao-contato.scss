@@ -210,20 +210,32 @@
   }
 }
 
+// Rodapé, lado esquerdo: redes sociais numa linha acima do nome e da OAB
+.contato__marca {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+
+  @include tela(computador) {
+    align-items: flex-start;
+  }
+}
+
 .contato__redes {
   display: flex;
-  gap: 10px;
+  gap: 8px;
 }
 
 .contato__rede {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
-  border: 1px solid $areia;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba($areia, 0.75);
   border-radius: $r-pill;
-  font-size: 18px;
+  font-size: 14px;
   transition:
     background-color 0.3s ease,
     color 0.3s ease,
@@ -256,6 +268,7 @@
   line-height: 1.6;
   text-align: center;
 
+  // Computador: redes, nome e OAB à esquerda; desenvolvedor à direita
   @include tela(computador) {
     flex-direction: row;
     align-items: flex-end;

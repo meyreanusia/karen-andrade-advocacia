@@ -304,4 +304,9 @@
   @include tela(largo) {
     gap: 36px;
   }
+
+  // Item sem página ainda (ex.: Blog): aparece no menu, mas sem clique nem hover
+  &__link--inativo {
+    pointer-events: none;
+  }
 }

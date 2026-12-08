@@ -58,29 +58,31 @@ export default {
           <dd>{{ site.horario }}</dd>
         </div>
       </dl>
-      <div v-if="redes.length" v-revelar="3" class="contato__redes">
-        <a
-          v-for="rede in redes"
-          :key="rede.nome"
-          :href="rede.link"
-          target="_blank"
-          rel="noopener noreferrer"
-          :aria-label="`${rede.nome} de ${site.nome}`"
-          class="contato__rede"
-        >
-          <FontAwesomeIcon :icon="rede.icone" aria-hidden="true" />
-        </a>
-      </div>
     </div>
     <div class="conteiner">
       <div class="contato__legal">
-        <span class="contato__copyright">
-          © {{ ano }} {{ site.nome }}
-          <span class="contato__oab">{{ site.oab.join(' · ') }}</span>
-          <template v-if="contato.legal.privacidade.link">
-            · <a :href="contato.legal.privacidade.link">{{ contato.legal.privacidade.rotulo }}</a>
-          </template>
-        </span>
+        <div class="contato__marca">
+          <div v-if="redes.length" class="contato__redes">
+            <a
+              v-for="rede in redes"
+              :key="rede.nome"
+              :href="rede.link"
+              target="_blank"
+              rel="noopener noreferrer"
+              :aria-label="`${rede.nome} de ${site.nome}`"
+              class="contato__rede"
+            >
+              <FontAwesomeIcon :icon="rede.icone" aria-hidden="true" />
+            </a>
+          </div>
+          <span class="contato__copyright">
+            © {{ ano }} {{ site.nome }}
+            <span class="contato__oab">{{ site.oab.join(' · ') }}</span>
+            <template v-if="contato.legal.privacidade.link">
+              · <a :href="contato.legal.privacidade.link">{{ contato.legal.privacidade.rotulo }}</a>
+            </template>
+          </span>
+        </div>
         <span v-if="contato.legal.desenvolvedor.nome" class="contato__credito">
           <span class="contato__credito-parte">Desenvolvido por</span>
           {{ ' ' }}

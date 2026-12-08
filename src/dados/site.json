@@ -24,12 +24,12 @@
   "redes": [
     {
       "nome": "Instagram",
-      "link": "",
+      "link": "https://www.instagram.com/karenandradeadvocacia/",
       "icone": "fa-brands fa-instagram"
     },
     {
       "nome": "Facebook",
-      "link": "",
+      "link": "https://www.facebook.com/profile.php?id=61572366793722",
       "icone": "fa-brands fa-facebook-f"
     }
   ],

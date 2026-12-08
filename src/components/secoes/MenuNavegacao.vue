@@ -115,7 +115,7 @@ export default {
       document.querySelectorAll('main section[id]').forEach((secao) => this.observador.observe(secao))
     },
     estaAtivo(link) {
-      return this.secaoAtiva === link.destino.slice(1)
+      return Boolean(link.destino) && this.secaoAtiva === link.destino.slice(1)
     },
   },
 }
@@ -146,17 +146,22 @@ export default {
         <LogoMarca />
       </a>
       <nav id="menu-principal" class="menu" aria-label="Principal">
-        <a
-          v-for="(link, indice) in navegacao.links"
-          :key="link.destino"
-          :href="link.destino"
-          class="menu__link"
-          :style="{ '--i': indice }"
-          :aria-current="estaAtivo(link) ? 'true' : null"
-          @click="fechar"
-        >
-          {{ link.rotulo }}
-        </a>
+        <template v-for="(link, indice) in navegacao.links" :key="link.rotulo">
+          <a
+            v-if="link.destino"
+            :href="link.destino"
+            class="menu__link"
+            :style="{ '--i': indice }"
+            :aria-current="estaAtivo(link) ? 'true' : null"
+            @click="fechar"
+          >
+            {{ link.rotulo }}
+          </a>
+          <!-- Sem destino (ex.: Blog, página ainda não criada): aparece, mas não é link -->
+          <span v-else class="menu__link menu__link--inativo" :style="{ '--i': indice }" aria-disabled="true">
+            {{ link.rotulo }}
+          </span>
+        </template>
       </nav>
       <button
         class="cabecalho__toggle"

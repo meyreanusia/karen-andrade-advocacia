@@ -15,7 +15,15 @@
     {
       "rotulo": "Contato",
       "destino": "#contato"
+    },
+    {
+      "rotulo": "Blog",
+      "destino": ""
     }
   ],
-  "secoesEscuras": ["sobre", "avaliacoes", "contato"]
+  "secoesEscuras": [
+    "sobre",
+    "avaliacoes",
+    "contato"
+  ]
 }
