@@ -16,7 +16,9 @@
     'foto'
     'texto';
   min-height: 100vh;
-  min-height: 100svh; // svh: desconta as barras do navegador no celular
+  // dvh: acompanha a altura real da tela no celular, inclusive quando a barra
+  // de endereço some ao rolar (svh deixava uma faixa sobrando embaixo)
+  min-height: 100dvh;
   background: $offwhite;
 
   @include tela(computador) {
