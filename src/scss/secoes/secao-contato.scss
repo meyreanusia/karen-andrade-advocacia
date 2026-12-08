@@ -23,7 +23,7 @@
     position: absolute;
     inset: 0;
     background: url('@/assets/imagens/padrao-k.svg') center / 72px auto space;
-    opacity: 0.045;
+    opacity: 0.09;
     pointer-events: none;
     // Celular: some atrás do conteúdo, aparece só no topo e no rodapé
     mask-image: linear-gradient(to bottom, #000 0, transparent 16%, transparent 84%, #000 100%);

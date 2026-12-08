@@ -13,12 +13,12 @@
       "destino": "#como-trabalhamos"
     },
     {
-      "rotulo": "Contato",
-      "destino": "#contato"
-    },
-    {
       "rotulo": "Blog",
       "destino": ""
+    },
+    {
+      "rotulo": "Contato",
+      "destino": "#contato"
     }
   ],
   "secoesEscuras": [
