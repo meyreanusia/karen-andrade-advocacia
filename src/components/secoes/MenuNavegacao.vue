@@ -37,7 +37,6 @@ export default {
     window.addEventListener('scroll', this.aoRolar, { passive: true })
     window.addEventListener('resize', this.atualizarTom, { passive: true })
     this.telaComputador.addEventListener('change', this.aoMudarTela)
-    this.corDaBarra = document.querySelector('meta[name="theme-color"]')
     this.$nextTick(() => {
       this.observarSecoes()
       this.atualizarTom()
@@ -97,8 +96,6 @@ export default {
       const secao = [...document.querySelectorAll('main section[id]')].find(contem)
       if (!secao) return
       this.fundo = getComputedStyle(secao).backgroundColor
-      // Barra de status do celular (topo do iPhone) acompanha a cor da seção
-      if (this.corDaBarra) this.corDaBarra.setAttribute('content', this.fundo)
       const foto = secao.querySelector('.inicio__foto--imagem')
       if (!this.rolado && foto && contem(foto)) this.tom = 'foto'
       else this.tom = navegacao.secoesEscuras.includes(secao.id) ? 'escuro' : 'claro'
