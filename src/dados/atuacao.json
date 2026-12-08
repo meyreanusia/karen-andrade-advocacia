@@ -1,0 +1,77 @@
+{
+  "rotulo": "Áreas de atuação",
+  "titulo": "Como posso ajudar você.",
+  "apoio": "Conheça nossas áreas de atuação e as possibilidades de orientação jurídica.",
+  "areas": [
+    {
+      "titulo": "Direito Previdenciário",
+      "icone": "fa-solid fa-hand-holding-heart",
+      "servicos": [
+        "Aposentadorias",
+        "B31 - Auxílio-doença comum",
+        "B91 - Auxílio-doença por acidente de trabalho",
+        "Auxílio-acidente",
+        "Pensão por morte",
+        "Revisão de benefícios do INSS"
+      ]
+    },
+    {
+      "titulo": "Direito Civil",
+      "icone": "fa-solid fa-scale-balanced",
+      "servicos": [
+        "Contratos",
+        "Indenizações",
+        "Cobranças",
+        "Responsabilidade civil",
+        "Conflitos entre pessoas e empresas"
+      ]
+    },
+    {
+      "titulo": "Direito do Trabalho",
+      "icone": "fa-solid fa-briefcase",
+      "servicos": [
+        "Rescisões",
+        "Horas extras",
+        "Verbas não pagas",
+        "Outras questões do trabalho"
+      ]
+    },
+    {
+      "titulo": "Direito de Família e Sucessões",
+      "icone": "fa-solid fa-people-roof",
+      "servicos": [
+        "Divórcio",
+        "Guarda",
+        "Pensão alimentícia",
+        "Partilha de bens",
+        "Inventário"
+      ]
+    },
+    {
+      "titulo": "Direito Imobiliário",
+      "icone": "fa-solid fa-house",
+      "servicos": [
+        "Usucapião",
+        "Regularização de imóveis",
+        "Escrituras",
+        "Registros",
+        "Questões de propriedade"
+      ]
+    },
+    {
+      "titulo": "Direito Médico",
+      "icone": "fa-solid fa-stethoscope",
+      "servicos": [
+        "Erro médico",
+        "Negativas de plano de saúde",
+        "Reajustes abusivos",
+        "Medicamentos e tratamentos"
+      ]
+    }
+  ],
+  "chamada": {
+    "texto": "Não encontrou a sua situação? Conte o seu caso e eu indico o melhor caminho.",
+    "botao": "Falar pelo WhatsApp",
+    "icone": "fa-solid fa-arrow-right"
+  }
+}

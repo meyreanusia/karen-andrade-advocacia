@@ -1,0 +1,53 @@
+{
+  "exibir": true,
+  "rotulo": "Avaliações",
+  "titulo": "O que dizem os clientes.",
+  "google": {
+    "nota": "5,0",
+    "estrelas": 5,
+    "link": "https://g.page/r/CWPSrTUusVF9EBM/review",
+    "botao": "Deixe sua avaliação"
+  },
+  "avaliacoes": [
+    {
+      "nome": "Dylan Andrew Schaefer",
+      "estrelas": 5,
+      "quando": "",
+      "texto": "Excelente profissional. Tem muito conhecimento e o atendimento é muito humanizado e respeitoso. A doutora Karen teve toda a paciência do mundo pra me explicar as coisas e foi muito proativa pra resolver minha situação."
+    },
+    {
+      "nome": "Míriam Vitória",
+      "estrelas": 5,
+      "quando": "",
+      "texto": "Uma advogada extremamente competente, supersolícita, sabe ouvir e entender o seu cliente e as suas necessidades e tratar todo o processo de uma maneira humana. Ressalto também a sua proatividade: nota 1000! Indico de olhos fechados."
+    },
+    {
+      "nome": "Junior Lima",
+      "estrelas": 5,
+      "quando": "",
+      "texto": "Profissional excelente. Precisei resolver uma pendência de contrato não cumprido com uma construtora, que já se arrastava por mais de um ano, e ela conseguiu resolver o problema. Sou grato pela atenção no meu caso. Super indico!"
+    },
+    {
+      "nome": "Adriana Alves Figueiredo",
+      "estrelas": 5,
+      "quando": "",
+      "texto": "A minha experiência com a doutora Karen é ótima: atenciosa, educadíssima, gentil e, o principal, vai em cima da causa com muita sabedoria e confiança. Eu super recomendo essa profissional, Dra. Karen Andrade."
+    },
+    {
+      "nome": "Marcos Junior",
+      "estrelas": 5,
+      "quando": "",
+      "texto": "Excelente profissional, comprometida, eficiente e superprestativa. Recomendo muito!"
+    },
+    {
+      "nome": "Aliel Roberto",
+      "estrelas": 5,
+      "quando": "",
+      "texto": "Advogada acessível, humana, empática e muito comprometida com o cliente e sua causa. Indico!"
+    }
+  ],
+  "setas": {
+    "anterior": "Avaliações anteriores",
+    "proxima": "Próximas avaliações"
+  }
+}

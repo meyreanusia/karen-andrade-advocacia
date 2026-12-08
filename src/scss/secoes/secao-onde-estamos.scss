@@ -1,0 +1,145 @@
+// Onde estamos — fundo branco, mapa do Google e endereço/horário.
+// Celular: título, mapa e informações, um embaixo do outro.
+// Computador: mapa à esquerda; título e informações à direita.
+
+.onde-estamos {
+  background: $branco;
+  padding-block: $secao-celular;
+
+  @include tela(computador) {
+    padding-block: clamp(72px, 12vh, $secao);
+  }
+}
+
+.onde-estamos__grade {
+  display: grid;
+  grid-template-areas:
+    'cabecalho'
+    'mapa'
+    'info';
+  gap: 28px;
+
+  @include tela(computador) {
+    grid-template-columns: 1.5fr 1fr;
+    grid-template-areas:
+      'mapa cabecalho'
+      'mapa info';
+    grid-template-rows: auto 1fr;
+    align-content: center;
+    gap: 28px 64px;
+  }
+
+  @include tela(largo) {
+    column-gap: 80px;
+  }
+}
+
+// ---------- Cabeçalho ----------
+.onde-estamos__cabecalho {
+  grid-area: cabecalho;
+
+  @include tela(computador) {
+    align-self: end;
+  }
+}
+
+.onde-estamos__rotulo {
+  color: $marrom;
+  margin-bottom: 20px;
+}
+
+.onde-estamos__titulo {
+  font-family: $fonte-titulo;
+  font-size: clamp(28px, 7.6vw, 34px);
+  line-height: 1.1;
+  text-wrap: balance;
+
+  @include tela(computador) {
+    font-size: clamp(34px, 3.2vw, 46px);
+  }
+}
+
+// ---------- Mapa ----------
+.onde-estamos__mapa {
+  grid-area: mapa;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: $r-card;
+  // Mesma cor da seção: enquanto o mapa do Google carrega, o espaço fica "invisível"
+  background: $branco;
+
+  @include tela(computador) {
+    aspect-ratio: 16 / 11;
+    border-radius: $r-foto;
+  }
+
+  iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    // Tons um pouco mais suaves, para combinar com a paleta do site
+    filter: grayscale(0.35) contrast(1.02);
+  }
+}
+
+// ---------- Endereço, horário e botão ----------
+.onde-estamos__info {
+  grid-area: info;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+
+  @include tela(computador) {
+    align-self: start;
+  }
+}
+
+.onde-estamos__lista {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.onde-estamos__item {
+  display: flex;
+  gap: 14px;
+  font-size: $texto-celular;
+  line-height: 1.6;
+
+  @include tela(computador) {
+    font-size: $texto-sm;
+  }
+}
+
+.onde-estamos__icone {
+  flex-shrink: 0;
+  width: 18px;
+  margin-top: 4px;
+  color: $salvia;
+  font-size: 17px;
+}
+
+.onde-estamos__endereco {
+  font-style: normal;
+}
+
+.onde-estamos__linha {
+  display: block;
+}
+
+.onde-estamos__observacao {
+  color: $salvia;
+  font-size: $aux;
+}
+
+.onde-estamos__botao {
+  align-self: flex-start;
+
+  @media (max-width: 767px) {
+    width: 100%;
+  }
+}

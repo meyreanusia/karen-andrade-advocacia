@@ -1,0 +1,107 @@
+// Botão flutuante do WhatsApp
+// Celular: círculo com o ícone. Computador: o texto abre no hover/foco.
+
+.botao-whatsapp {
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border: 1px solid $offwhite;
+  border-radius: $r-pill;
+  background: $verde;
+  color: $offwhite;
+  box-shadow: 0 12px 28px -12px rgba($verde, 0.55);
+  font-size: 0; // zera o espaço em branco entre o ícone e o texto
+  line-height: 1;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform 0.35s $curva,
+    box-shadow 0.35s ease,
+    background-color 0.9s ease-in-out,
+    border-color 0.9s ease-in-out,
+    color 0.9s ease-in-out,
+    opacity 0.35s ease,
+    visibility 0.35s;
+  animation: entraWhatsapp 0.7s $curva 1.2s backwards; // backwards: não trava o transform do hover
+
+  @include foco($verde);
+
+  // Largura fixa: fechado, o botão é um círculo perfeito
+  &__icone {
+    width: 26px;
+    height: 26px;
+  }
+
+  &__texto {
+    display: none;
+    font-size: 15px;
+  }
+
+  @include tela(computador) {
+    right: 28px;
+    bottom: 28px;
+    width: auto;
+    min-width: 60px;
+    height: 60px;
+    padding: 0 16px; // 16 + 26 (ícone) + 16 + 2 (borda) = 60px
+
+    &__texto {
+      display: inline;
+      max-width: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition:
+        max-width 0.45s $curva,
+        opacity 0.3s ease,
+        margin-left 0.45s $curva;
+    }
+
+    &:hover,
+    &:focus-visible {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 36px -14px rgba($verde, 0.6);
+    }
+
+    &:hover &__texto,
+    &:focus-visible &__texto {
+      max-width: 180px;
+      margin-left: 10px;
+      opacity: 1;
+    }
+  }
+}
+
+@keyframes entraWhatsapp {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// Sobre seção escura (Sobre): off-white com ícone verde, para não sumir no fundo
+.botao-whatsapp--claro {
+  border-color: $offwhite;
+  background: $offwhite;
+  color: $verde;
+  box-shadow: 0 12px 28px -12px rgba(#000, 0.5);
+}
+
+// Escondido enquanto o botão do Início ou a seção Contato estão na tela
+// (lá já existe um botão de WhatsApp)
+.botao-whatsapp--oculto {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px) scale(0.9);
+  pointer-events: none;
+}

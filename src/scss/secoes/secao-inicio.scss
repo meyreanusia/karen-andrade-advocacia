@@ -1,0 +1,139 @@
+// =========================================================
+// Seção Início — layout dividido
+// Ocupa a tela inteira; o cabeçalho fica transparente por cima.
+//
+// Celular: foto em cima (atrás do menu), texto embaixo.
+// Computador e tablet (768px+): texto à esquerda no creme,
+// foto sangrando até a borda direita e o topo da tela.
+// =========================================================
+
+.inicio {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(260px, 1fr) auto;
+  grid-template-areas:
+    'foto'
+    'texto';
+  min-height: 100vh;
+  min-height: 100svh; // svh: desconta as barras do navegador no celular
+  background: $offwhite;
+
+  @include tela(computador) {
+    grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-areas: 'texto foto';
+  }
+
+  @include tela(largo) {
+    grid-template-columns: minmax(0, 52fr) minmax(0, 48fr);
+  }
+
+  // ---------- Texto ----------
+  &__texto {
+    grid-area: texto;
+    display: flex;
+    flex-direction: column;
+    // embaixo: espaço para o botão flutuante do WhatsApp não cobrir o botão
+    padding: 56px $margem-celular 96px;
+
+    @include tela(computador) {
+      align-self: center;
+      // à esquerda: alinha com a margem do conteiner de 1280px
+      padding: $cabecalho-computador 48px $cabecalho-computador
+        max(#{$margem}, calc((100vw - #{$largura-maxima}) / 2 + #{$margem}));
+    }
+
+    @include tela(largo) {
+      padding-right: 72px;
+    }
+  }
+
+  &__titulo,
+  &__lead,
+  &__acoes {
+    @include tela(computador) {
+      max-width: 560px;
+    }
+  }
+
+  // Frase longa: tamanho menor que o $h1 e quebra de linha equilibrada
+  &__titulo {
+    font-size: clamp(31px, 8.4vw, 38px);
+    line-height: 1.1;
+    text-wrap: balance;
+
+    @include tela(computador) {
+      font-size: clamp(36px, 3.9vw, 60px);
+    }
+  }
+
+  &__chamada {
+    margin-top: 20px;
+    font-size: 17px;
+    text-wrap: pretty; // evita uma palavra sozinha na última linha
+
+    @include tela(computador) {
+      max-width: 460px;
+      margin-top: 32px;
+      font-size: 19px;
+    }
+  }
+
+  &__acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 28px;
+    margin-top: 28px;
+
+    @include tela(computador) {
+      margin-top: 44px;
+    }
+  }
+
+  &__botao {
+    width: 100%;
+
+    @include tela(computador) {
+      width: auto;
+    }
+  }
+
+  // No celular fica só o botão principal
+  &__link {
+    display: none;
+
+    @include tela(computador) {
+      display: inline-flex;
+    }
+  }
+
+  // ---------- Foto ----------
+  &__foto {
+    grid-area: foto;
+    position: relative;
+    overflow: hidden;
+    background: $offwhite; // mesma cor do fundo do topo
+
+    // Com foto: escurece o topo para o menu claro ficar legível
+    &--imagem::after {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto;
+      height: 200px;
+      background: linear-gradient(to bottom, rgba($verde, 0.6), rgba($verde, 0));
+      pointer-events: none;
+    }
+  }
+
+  // Absoluta: a imagem preenche a área sem aumentar a altura do topo
+  &__imagem {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%; // mantém o rosto no enquadramento
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "rotulo": "Sobre",
+  "titulo": "Uma trajetória construída com propósito e proximidade.",
+  "paragrafos": [
+    "Sou Karen Andrade, advogada desde 2020. Escolhi o Direito porque sempre acreditei no seu potencial de transformar a vida das pessoas, mas também por uma inquietação que sempre me acompanhou: a de não aceitar as injustiças como algo natural. Acredito que conhecer e fazer valer direitos pode mudar histórias.",
+    "Nasci em Aracaju, Sergipe, onde comecei a advogar. Foi em Joinville, Santa Catarina, que escolhi recomeçar e construir uma nova etapa da minha trajetória. Hoje, sigo conectada às minhas origens, atendendo clientes no Nordeste e no Sul do país.",
+    "Muitas pessoas chegam até mim sem saber por onde começar. Meu papel é ajudá-las a encontrar esse caminho: ouvir cada história com atenção, compreender as particularidades do caso, traçar uma estratégia jurídica adequada e acompanhar cada etapa do trabalho com clareza e proximidade."
+  ],
+  "dados": [
+    {
+      "rotulo": "Atendimento",
+      "valores": [
+        "Nordeste e Sul"
+      ]
+    },
+    {
+      "rotulo": "Registro",
+      "valores": [
+        "OAB/SE 13.482",
+        "OAB/SC 73.449-A"
+      ]
+    }
+  ],
+  "fotos": [
+    {
+      "caminho": "/imagens/sobre-atendimento-provisoria.webp",
+      "textoAlternativo": "Advogada explicando um documento a um cliente",
+      "enquadramento": "63% center",
+      "provisoria": {
+        "titulo": "Foto 1",
+        "descricao": "a Dra. Karen atendendo um cliente · vertical"
+      },
+      "credito": "PROVISÓRIA — Vitaly Gariev / Unsplash (unsplash.com/photos/2AOIg7Qvu8w). Trocar por foto da Karen."
+    },
+    {
+      "caminho": "/imagens/sobre-retrato-provisoria.webp",
+      "textoAlternativo": "Retrato da Dra. Karen Andrade no escritório",
+      "enquadramento": "center 30%",
+      "provisoria": {
+        "titulo": "Foto 2",
+        "descricao": "retrato da Dra. Karen · luz natural"
+      },
+      "credito": "PROVISÓRIA — Zulfugar Karimov / Unsplash (unsplash.com/photos/W00KNqGWyJI). Trocar pelo retrato da Karen."
+    },
+    {
+      "caminho": "/imagens/sobre-caso-provisoria.webp",
+      "textoAlternativo": "Dra. Karen analisando os documentos de um caso",
+      "enquadramento": "35% center",
+      "provisoria": {
+        "titulo": "Foto 3",
+        "descricao": "a Dra. Karen estudando um caso"
+      },
+      "credito": "PROVISÓRIA — Anastassia Anufrieva / Unsplash (unsplash.com/photos/ecHGTPfjNfA). Trocar por foto da Karen estudando um caso."
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+// Avaliações — fundo sálvia, nota do Google e cartões de avaliação.
+// Celular: cartões em carrossel (arrastar para o lado). Computador: 3 colunas.
+
+.avaliacoes {
+  background: $salvia;
+  color: $branco;
+  padding-block: $secao-celular;
+
+  @include tela(computador) {
+    padding-block: clamp(72px, 12vh, $secao);
+  }
+}
+
+// ---------- Cabeçalho ----------
+.avaliacoes__topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 32px;
+  margin-bottom: 32px;
+
+  @include tela(computador) {
+    margin-bottom: 56px;
+  }
+}
+
+.avaliacoes__rotulo {
+  margin-bottom: 20px;
+}
+
+.avaliacoes__titulo {
+  font-family: $fonte-titulo;
+  font-size: clamp(28px, 7.6vw, 34px);
+  line-height: 1.1;
+
+  @include tela(computador) {
+    font-size: clamp(36px, 3.4vw, 50px);
+  }
+}
+
+// Nota do Google: discreta, complementa o título sem competir com ele
+.avaliacoes__nota {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  background: $branco;
+  color: $verde;
+  border-radius: $r-pill;
+  font-size: $aux;
+  line-height: 1;
+}
+
+.avaliacoes__google {
+  font-size: 14px;
+  color: $salvia;
+}
+
+.avaliacoes__numero {
+  font-family: $fonte-titulo;
+  font-size: 22px;
+  font-weight: 300;
+}
+
+.avaliacoes__estrelas {
+  display: inline-flex;
+  gap: 2px;
+  color: $marrom;
+  font-size: 11px;
+}
+
+.avaliacoes__total {
+  font-size: 13px;
+}
+
+// ---------- Cartões (carrossel) ----------
+// Celular: um cartão por vez, de borda a borda da tela.
+// Computador: 3 cartões visíveis; as setas mostram os próximos 3.
+.avaliacoes__lista {
+  display: flex;
+  gap: 14px;
+  margin-inline: calc(-1 * $margem-celular);
+  padding: 0 $margem-celular 4px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: $margem-celular;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $branco;
+    outline-offset: 4px;
+  }
+
+  @include tela(computador) {
+    gap: 24px;
+    margin-inline: 0;
+    padding: 0;
+    scroll-padding-inline: 0;
+  }
+}
+
+.avaliacoes__cartao {
+  flex: 0 0 min(270px, 76vw);
+  scroll-snap-align: start;
+
+  // Tablet: dois cards por vez. Computador: três.
+  @include tela(computador) {
+    flex-basis: calc((100% - 24px) / 2);
+  }
+
+  @include tela(largo) {
+    flex-basis: calc((100% - 2 * 24px) / 3);
+  }
+}
+
+// Estrelas dos cartões surgem uma a uma quando a lista aparece
+.avaliacoes__lista.visivel :deep(.cartao-avaliacao__estrela) {
+  opacity: 1;
+  transform: none;
+}
+
+// ---------- Rodapé: link do Google + setas ----------
+.avaliacoes__rodape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 20px;
+
+  @include tela(computador) {
+    margin-top: 32px;
+  }
+}
+
+.avaliacoes__link {
+  gap: 6px;
+  font-size: 14px;
+  color: $branco;
+  // Sublinhado discreto: fino e translúcido
+  text-decoration-color: rgba($branco, 0.45);
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 0.3s ease;
+
+  @include tela(computador) {
+    gap: 8px;
+    font-size: inherit;
+  }
+
+  @include com-mouse {
+    // Continua branco no hover (o sálvia do link padrão sumiria no fundo)
+    &:hover {
+      color: $branco;
+      text-decoration-color: $branco;
+    }
+
+    &:hover .avaliacoes__link-icone {
+      opacity: 1;
+      transform: translateX(4px);
+    }
+  }
+}
+
+// Seta menor e mais clara: acompanha o texto sem chamar atenção
+.avaliacoes__link-icone {
+  font-size: 13px;
+  opacity: 0.6;
+  transition:
+    transform 0.35s $curva,
+    opacity 0.3s ease;
+}
+
+.avaliacoes__setas {
+  display: flex;
+  gap: 12px;
+}
+
+.avaliacoes__seta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba($branco, 0.7);
+  border-radius: $r-pill;
+  background: transparent;
+  color: $branco;
+  font-size: 15px;
+
+  @include tela(computador) {
+    width: 52px;
+    height: 52px;
+    font-size: 18px;
+  }
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    opacity 0.3s ease;
+
+  @include foco($branco);
+
+  @include com-mouse {
+    &:hover:not(:disabled) {
+      background: $branco;
+      color: $verde;
+      border-color: $branco;
+    }
+  }
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+}

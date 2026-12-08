@@ -1,0 +1,307 @@
+// =========================================================
+// Cabeçalho + menu
+// Mobile-first: estilos base = celular; @include tela(computador) = computador.
+//
+// Comportamento:
+// - sem cor própria: no topo é transparente; fora dele usa a cor de fundo
+//   da seção que está atrás (variável --fundo, definida no componente)
+// - logo e links verdes no claro; off-white nas seções escuras (--escuro)
+//   e por cima da foto do Início (--sobre-foto)
+// - some ao rolar para baixo e volta ao rolar para cima (--oculto)
+// - fora do topo fica mais baixo (--rolado)
+// - no celular o menu abre em tela cheia (--aberto)
+// =========================================================
+
+// ---------- Link "Pular para o conteúdo" (acessibilidade) ----------
+.pular {
+  position: absolute;
+  top: -60px;
+  left: 16px;
+  z-index: 100;
+  padding: 12px 18px;
+  border-radius: $r-campo;
+  background: $verde;
+  color: $offwhite;
+  font-weight: 700;
+  text-decoration: none;
+
+  &:focus {
+    top: 16px;
+  }
+}
+
+// ---------- Barra ----------
+.cabecalho {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  isolation: isolate;
+  transition: transform 0.45s $curva;
+
+  // O fundo fica num pseudo-elemento para não interferir no menu em tela cheia
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: transparent;
+    transition: background-color 0.4s ease;
+  }
+
+  &--rolado::before {
+    background: var(--fundo, transparent);
+  }
+
+  &--oculto {
+    transform: translateY(-100%);
+  }
+
+  // Topo com foto atrás: o que fica por cima da foto passa a ser claro.
+  // Celular: logo e botão do menu. Computador: os links (a logo fica no creme).
+  &--sobre-foto &__logo,
+  &--sobre-foto &__toggle {
+    color: $offwhite;
+
+    @include tela(computador) {
+      color: $verde;
+    }
+  }
+
+  &--sobre-foto .menu {
+    @include tela(computador) {
+      color: $offwhite;
+    }
+  }
+
+  // Seções escuras (Sobre, Avaliações, Contato): tudo em off-white
+  &--escuro &__logo,
+  &--escuro &__toggle,
+  &--escuro .menu {
+    color: $offwhite;
+  }
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-block: 10px;
+    transition: padding 0.35s $curva;
+
+    @include tela(computador) {
+      padding-block: 18px;
+
+      .cabecalho--rolado & {
+        padding-block: 15px;
+      }
+    }
+  }
+
+  &__logo {
+    position: relative;
+    z-index: 2; // fica por cima do menu em tela cheia
+    display: block;
+    height: 30px;
+    margin-right: auto;
+    color: $verde;
+    transition:
+      color 0.3s ease,
+      height 0.35s $curva;
+
+    @include foco;
+
+    .cabecalho--aberto & {
+      color: $offwhite;
+    }
+
+    @include tela(computador) {
+      height: 40px;
+
+      .cabecalho--rolado & {
+        height: 36px;
+      }
+    }
+  }
+
+  // ---------- Botão do menu (celular) ----------
+  // Duas linhas que viram um X ao abrir.
+  &__toggle {
+    position: relative;
+    z-index: 2;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border: 1px solid currentColor;
+    border-radius: $r-pill;
+    background: transparent;
+    color: $verde;
+    cursor: pointer;
+    transition: color 0.3s ease;
+
+    @include foco;
+
+    .cabecalho--aberto & {
+      color: $offwhite;
+    }
+
+    @include tela(computador) {
+      display: none;
+    }
+  }
+
+  &__toggle-linha {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 16px;
+    height: 1.5px;
+    margin-left: -8px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.35s $curva;
+
+    &:nth-child(1) {
+      transform: translateY(-4px);
+    }
+
+    &:nth-child(2) {
+      transform: translateY(4px);
+    }
+
+    .cabecalho--aberto &:nth-child(1) {
+      transform: rotate(45deg);
+    }
+
+    .cabecalho--aberto &:nth-child(2) {
+      transform: rotate(-45deg);
+    }
+  }
+}
+
+// ---------- Menu ----------
+.menu {
+  // Celular: tela cheia verde, por baixo da logo e do botão de fechar
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  padding: calc(#{$cabecalho-celular} + 24px) $margem-celular calc(32px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  background: $verde;
+  color: $offwhite;
+
+  // fechado
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.45s $curva,
+    visibility 0s linear 0.45s;
+
+  .cabecalho--aberto & {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  // Links entram um a um, de baixo para cima
+  &__link {
+    opacity: 0;
+    transform: translateY($deslocamento);
+    transition:
+      opacity 0.6s $curva,
+      transform 0.6s $curva;
+
+    .cabecalho--aberto & {
+      opacity: 1;
+      transform: none;
+      transition-delay: calc(0.1s + var(--i) * 0.07s);
+    }
+  }
+
+  &__link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba($salvia, 0.7);
+    font-family: $fonte-titulo;
+    font-size: 20px;
+    font-weight: 300;
+    line-height: 1.2;
+    text-decoration: none;
+
+    @include foco;
+
+  }
+
+  // ---------- Computador: menu em linha ----------
+  @include tela(computador) {
+    position: static;
+    z-index: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+    padding: 0;
+    overflow: visible;
+    background: none;
+    color: $verde;
+    opacity: 1;
+    visibility: visible;
+    transition: color 0.3s ease;
+
+    &__link {
+      padding: 6px 0;
+      border-bottom: 0;
+      font-family: $fonte-texto;
+      font-size: 16px;
+      font-weight: 400;
+      opacity: 1;
+      transform: none;
+      transition: color 0.3s ease;
+
+      // Sublinhado cresce da esquerda no hover e fica na seção atual
+      &::after,
+      &[aria-current='true']::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: auto;
+        height: 1px;
+        border-radius: 0;
+        background: currentColor;
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform 0.45s $curva;
+      }
+
+      // Nas seções claras, o link verde passa para o sálvia no hover
+      .cabecalho:not(.cabecalho--escuro, .cabecalho--sobre-foto) &:hover {
+        color: $salvia;
+      }
+
+      &:hover::after,
+      &[aria-current='true']::after {
+        transform: scaleX(1);
+        transform-origin: left;
+      }
+    }
+  }
+
+  // Tablet: links menores, para caberem por cima da foto do topo
+  @include tablet {
+    gap: 16px;
+
+    &__link {
+      font-size: 14px;
+    }
+  }
+
+  @include tela(largo) {
+    gap: 36px;
+  }
+}

@@ -1,0 +1,205 @@
+// Seção Sobre — fundo verde, galeria de três fotos e texto.
+// Celular primeiro: fotos em cima, texto embaixo.
+
+.sobre {
+  background: $verde;
+  color: $offwhite;
+  padding-block: $secao-celular;
+
+  // No computador, a seção cabe na altura da tela
+  // Respiro acompanha a altura da tela (menos em notebooks baixos)
+  // e ocupa a tela inteira, com o conteúdo centralizado, como a seção Início
+  @include tela(computador) {
+    display: grid;
+    align-content: center;
+    min-height: 100svh;
+    padding-block: clamp(48px, 8vh, 88px);
+  }
+}
+
+.sobre__grade {
+  display: grid;
+  gap: 40px;
+
+  @include tela(computador) {
+    // Mais espaço para o texto: menos linhas, seção mais baixa
+    grid-template-columns: 4fr 7fr;
+    align-items: center;
+    gap: 56px;
+  }
+
+  @include tela(largo) {
+    gap: 80px;
+  }
+}
+
+// ---------- Fotos ----------
+// Galeria editorial em grid assimétrico: uma foto vertical grande à esquerda
+// e duas menores à direita, com a coluna da direita deslocada para baixo.
+// As três contam uma história: atendimento, retrato e trabalho no caso.
+.sobre__fotos {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  grid-template-rows: auto auto;
+  gap: 12px;
+
+  @include tela(computador) {
+    gap: 14px;
+  }
+}
+
+.sobre__foto {
+  display: grid; // o conteúdo (foto ou etiqueta provisória) preenche o quadro todo
+  margin: 0;
+  overflow: hidden;
+  background: $salvia;
+  border-radius: $r-card;
+
+  // Principal: ocupa as duas linhas e acompanha a altura da coluna da direita
+  &--1 {
+    grid-row: 1 / 3;
+    border-radius: $r-foto;
+  }
+
+  // Deslocada para baixo: quebra o alinhamento e dá o ar editorial
+  &--2 {
+    margin-top: 22%;
+    aspect-ratio: 3 / 4;
+  }
+
+  &--3 {
+    aspect-ratio: 3 / 4;
+  }
+
+  // Etiqueta provisória (enquanto não há foto): compacta, cabe nas fotos menores
+  :deep(.imagem-provisoria) {
+    padding: 10px;
+  }
+
+  :deep(.imagem-provisoria__etiqueta) {
+    padding: 10px 12px;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+}
+
+.sobre__imagem {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+// ---------- Texto ----------
+.sobre__rotulo {
+  color: $areia;
+  margin-bottom: 20px;
+
+  @include tela(computador) {
+    margin-bottom: 16px;
+  }
+}
+
+.sobre__titulo {
+  font-family: $fonte-titulo;
+  font-size: clamp(28px, 7.6vw, 34px);
+  line-height: 1.1;
+  margin-bottom: 28px;
+  text-wrap: pretty; // evita palavra sozinha na última linha sem estreitar o título
+
+  // Título longo: um pouco menor que o $h2
+  @include tela(computador) {
+    font-size: clamp(34px, 3.2vw, 46px);
+    margin-bottom: 24px;
+  }
+}
+
+.sobre__paragrafo {
+  font-size: $texto-celular;
+  line-height: 1.7;
+  color: rgba($offwhite, 0.86);
+  max-width: 62ch;
+
+  & + & {
+    margin-top: 16px;
+  }
+
+  // Texto longo: 16px, linha mais larga e entrelinha menor para a seção caber na tela
+  @include tela(computador) {
+    max-width: none;
+    font-size: $texto-sm;
+    line-height: 1.6;
+
+    & + & {
+      margin-top: 12px;
+    }
+  }
+}
+
+// ---------- Dados (formação, atendimento, registro) ----------
+.sobre__dados {
+  margin-top: 40px;
+
+  @include tela(computador) {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); // uma coluna por item
+    gap: 24px;
+    padding-top: 24px;
+    border-top: 1px solid rgba($salvia, 0.6);
+  }
+}
+
+.sobre__dado {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding-block: 14px;
+  border-top: 1px solid rgba($salvia, 0.6);
+
+  &:last-child {
+    border-bottom: 1px solid rgba($salvia, 0.6);
+  }
+
+  @include tela(computador) {
+    display: block;
+    padding: 0;
+    border: 0;
+
+    &:last-child {
+      border: 0;
+    }
+  }
+
+  dt {
+    font-size: $aux;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $areia;
+
+    @include tela(computador) {
+      margin-bottom: 6px;
+    }
+  }
+
+  dd {
+    margin: 0;
+    font-size: $texto-sm;
+    text-align: right;
+
+    @include tela(computador) {
+      text-align: left;
+    }
+  }
+}
+
+// Um valor por linha (ex.: as duas inscrições na OAB)
+.sobre__valor {
+  display: block;
+
+  & + & {
+    margin-top: 4px;
+  }
+}

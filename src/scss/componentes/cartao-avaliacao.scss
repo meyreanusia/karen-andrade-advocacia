@@ -1,0 +1,85 @@
+// Cartão de avaliação do Google: aspas, estrelas, texto e nome de quem avaliou.
+// As estrelas surgem uma a uma quando a lista aparece na tela.
+
+.cartao-avaliacao {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 18px 18px 16px;
+  background: $branco;
+  color: $verde;
+  border-radius: $r-card;
+
+  @include tela(computador) {
+    gap: 12px;
+    padding: 24px 26px 20px;
+  }
+
+  // Aspas decorativas no canto superior direito
+  &__aspas {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    font-size: 17px; // ~15% menor: detalhe decorativo, não compete com as estrelas
+    color: rgba($areia, 0.55);
+
+    @include tela(computador) {
+      top: 24px;
+      right: 28px;
+      font-size: 24px;
+    }
+  }
+
+  &__estrelas {
+    display: inline-flex;
+    gap: 2px;
+    color: $marrom;
+    font-size: 12px;
+  }
+
+  &__estrela {
+    opacity: 0;
+    transform: scale(0.4);
+    transition:
+      opacity 0.4s ease,
+      transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1); // pequeno "salto"
+    transition-delay: calc(0.3s + var(--n) * 0.09s);
+
+    &--vazia {
+      color: $areia;
+    }
+  }
+
+  // O estado final (estrelas visíveis) fica em secao-avaliacoes.scss,
+  // ativado quando a lista recebe a classe "visivel".
+
+  &__texto {
+    flex-grow: 1;
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.5;
+
+    @include tela(computador) {
+      font-size: 17px;
+    }
+  }
+
+  // Nome de quem avaliou: sem foto, só o nome e a origem
+  &__autor {
+    padding-top: 10px;
+    border-top: 1px solid rgba($areia, 0.45);
+    font-size: 13px;
+
+    @include tela(computador) {
+      padding-top: 12px;
+      font-size: $aux;
+    }
+    line-height: 1.4;
+  }
+
+  &__origem {
+    color: $salvia;
+  }
+}

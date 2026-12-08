@@ -1,0 +1,53 @@
+// =========================================================
+// Tokens da marca — Karen Andrade Advocacia
+// Fonte: manual da marca + guia de estilo da landing page
+// =========================================================
+
+// ---------- Cores (somente as do manual) ----------
+$verde: #414b3b;     // principal: textos, botões, seção Sobre
+$salvia: #818e78;    // apoio: avaliações, moldura da foto, hover dos cards
+$marrom: #835f38;    // seção final de contato
+$areia: #beac9e;     // linhas, bordas e espaços de imagem
+$offwhite: #f2ece7;  // fundo principal
+$branco: #ffffff;    // seções alternadas e cards
+
+// ---------- Tipografia ----------
+// Serifada só em títulos (nunca abaixo de 20px). Sem caixa alta em rótulos e botões.
+$fonte-titulo: 'Marcellus', Georgia, serif; // provisória — ver scss/_fontes.scss
+$fonte-texto: 'Lato', 'Helvetica Neue', Arial, sans-serif;
+
+$h1: clamp(46px, 5.4vw, 80px);
+$h2: clamp(38px, 4vw, 58px);
+$h3: clamp(21px, 2.2vw, 30px);
+$texto-celular: 17px;
+$texto: 18px;
+$texto-sm: 16px;
+$aux: 14px;
+
+// ---------- Layout ----------
+$largura-maxima: 1280px;
+$margem-celular: 20px;      // margem lateral
+$margem: 40px;
+$secao-celular: 72px;    // respiro vertical das seções
+$secao: 128px;
+$cabecalho-altura: 90px;   // usado no scroll-padding das âncoras
+$cabecalho-celular: 62px;   // altura real do cabeçalho no celular (10 + 42 + 10)
+$cabecalho-computador: 77px;  // altura real do cabeçalho no computador (18 + 40 + 18 + borda)
+
+$r-campo: 12px;
+$r-card: 20px;
+$r-foto: 28px;
+$r-pill: 999px;
+
+// ---------- Movimento ----------
+// Uma única curva para tudo; deslocamentos curtos.
+$curva: cubic-bezier(0.2, 0.7, 0.2, 1);
+$curva-foto: cubic-bezier(0.7, 0, 0.2, 1);
+$deslocamento: 28px;
+
+// ---------- Breakpoints (mobile-first) ----------
+// Base dos estilos = celular. Os valores abaixo são larguras MÍNIMAS.
+$pontos-quebra: (
+  computador: 768px, // tablet em pé já usa o layout de computador
+  largo: 1101px,
+);

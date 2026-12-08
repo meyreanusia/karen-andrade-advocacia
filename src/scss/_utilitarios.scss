@@ -1,0 +1,39 @@
+@use 'abstratos' as *;
+
+// Classes usadas por várias seções.
+
+// Rótulo de seção: "— Sobre"
+.rotulo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: $aux;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+
+  &::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: currentColor;
+  }
+}
+
+// Link de texto sublinhado (ação secundária)
+.link-sublinhado {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1px;
+  transition: color 0.3s ease;
+
+  @include foco;
+
+  // Texto verde: no hover passa para o verde sálvia
+  &:hover {
+    color: $salvia;
+  }
+}

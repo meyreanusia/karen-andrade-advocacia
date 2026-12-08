@@ -1,0 +1,166 @@
+// Botão pílula — texto em caixa baixa, 16px negrito, altura 56–72px.
+// No hover: o botão sobe um pouco, ganha sombra e a seta desliza.
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 24px;
+  border: 1px solid transparent;
+  border-radius: $r-pill;
+  font-family: $fonte-texto;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.35s $curva,
+    box-shadow 0.35s $curva;
+
+  @include foco;
+
+  // Celular: botão mais compacto. Computador: tamanho cheio.
+  @include tela(computador) {
+    gap: 12px;
+    min-height: 56px;
+    padding: 0 30px;
+    font-size: 16px;
+  }
+
+  &__icone {
+    font-size: 17px;
+    transition: transform 0.35s $curva;
+  }
+
+  &:hover &__icone--fim {
+    transform: translateX(4px);
+  }
+
+  // Seta discreta (prop "seta"): menor e mais clara que o texto
+  &__seta {
+    margin-left: 2px;
+    font-size: 13px;
+    opacity: 0.55;
+    transition:
+      transform 0.35s $curva,
+      opacity 0.3s ease;
+  }
+
+  &:hover &__seta {
+    opacity: 1;
+    transform: translateX(4px);
+  }
+
+  // ---------- Variantes ----------
+  // No hover, o primário fica no verde sálvia (o verde claro da paleta).
+  // O primário não inverte: invertido, ficaria da cor do fundo off-white e pareceria sumir.
+  &--primario {
+    background: $verde;
+    color: $offwhite;
+    border-color: $verde;
+
+    &:hover {
+      background: $salvia;
+      border-color: $salvia;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px -10px rgba($verde, 0.55);
+    }
+
+    &:active {
+      transform: none;
+      box-shadow: none;
+    }
+  }
+
+  &--secundario {
+    background: transparent;
+    color: $verde;
+    border-color: $verde;
+
+    // Mantém o verde-escuro no hover (ex.: "Como chegar")
+    &:hover {
+      background: $verde;
+      color: $offwhite;
+    }
+  }
+
+  // Claro (sobre fundos escuros, ex.: Contato): no hover vira verde-escuro
+  &--claro {
+    background: $offwhite;
+    color: $verde;
+    border-color: $offwhite;
+
+    &:hover {
+      background: $verde;
+      border-color: $verde;
+      color: $offwhite;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px -12px rgba(#000, 0.45);
+    }
+
+    &:active {
+      transform: none;
+      box-shadow: none;
+    }
+  }
+
+  &--branco {
+    background: $branco;
+    color: $verde;
+    border-color: $branco;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px -12px rgba($verde, 0.6);
+    }
+
+    &:active {
+      transform: none;
+      box-shadow: none;
+    }
+  }
+
+  // ---------- Tamanhos ----------
+  &--pequeno {
+    min-height: 44px;
+    gap: 8px;
+    padding: 0 20px;
+    font-size: 15px;
+
+    .botao__icone {
+      font-size: 17px;
+    }
+  }
+
+  &--grande {
+    min-height: 54px;
+    padding: 0 24px;
+    font-size: 16px;
+
+    .botao__icone {
+      font-size: 19px;
+    }
+
+    @include tela(computador) {
+      min-height: 72px;
+      padding: 0 48px;
+      font-size: 18px;
+
+      .botao__icone {
+        font-size: 22px;
+      }
+    }
+  }
+
+  &--bloco {
+    width: 100%;
+  }
+}

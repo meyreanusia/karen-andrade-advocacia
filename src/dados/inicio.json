@@ -1,0 +1,21 @@
+{
+  "titulo": "Direito com escuta, clareza e estratégia para resolver o seu caso.",
+  "texto": "Atendimento próximo e individual, com cada etapa explicada de forma simples, do primeiro contato até a conclusão.",
+  "botao": {
+    "rotulo": "Falar pelo WhatsApp",
+    "icone": "fa-solid fa-arrow-right"
+  },
+  "link": {
+    "rotulo": "Conheça as áreas de atuação",
+    "destino": "#atuacao"
+  },
+  "foto": {
+    "caminho": "/imagens/inicio-provisoria.webp",
+    "textoAlternativo": "Advogada sorrindo, de blazer preto",
+    "provisoria": {
+      "titulo": "Foto profissional da Dra. Karen Andrade",
+      "descricao": "retrato vertical, fundo neutro"
+    },
+    "credito": "PROVISÓRIA — Annika Palmari / Unsplash (unsplash.com/photos/RIt88XBR3G0). Trocar pela foto da Karen."
+  }
+}

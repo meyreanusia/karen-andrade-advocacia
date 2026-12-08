@@ -1,0 +1,123 @@
+// Cartão de área de atuação: grupo (título) e os serviços dentro dele.
+// No hover: sobe um pouco, fica branco com borda sálvia e o ícone é preenchido.
+
+.cartao-area {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  height: 100%;
+  padding: 24px 22px;
+  background: $offwhite;
+  border: 1px solid $offwhite;
+  border-radius: $r-card;
+  // opacity: mantém o fade da revelação ao rolar (v-revelar)
+  transition:
+    opacity 0.9s $curva,
+    transform 0.5s $curva,
+    border-color 0.4s ease,
+    background-color 0.4s ease;
+
+  @include tela(computador) {
+    gap: 18px;
+    padding: 24px 26px 26px;
+  }
+
+  // Prolonga a área do hover 6px para baixo: quando o cartão sobe, o mouse
+  // na borda de baixo continua "dentro" dele e o efeito não fica piscando.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 -6px;
+  }
+
+  @include com-mouse {
+    &:hover {
+      transform: translateY(-4px);
+      border-color: $salvia;
+      background: $branco;
+    }
+  }
+
+  // Ícone, título do grupo e número na mesma linha
+  &__topo {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  &__icone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border: 1px solid $areia;
+    border-radius: $r-pill;
+    font-size: 18px;
+    transition:
+      background-color 0.4s ease,
+      border-color 0.4s ease,
+      color 0.4s ease;
+
+    @include tela(computador) {
+      width: 52px;
+      height: 52px;
+      font-size: 20px;
+    }
+  }
+
+  @include com-mouse {
+    &:hover &__icone {
+      background: $salvia;
+      border-color: $salvia;
+      color: $branco;
+    }
+  }
+
+  &__numero {
+    align-self: flex-start;
+    margin-left: auto;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: $salvia;
+  }
+
+  &__titulo {
+    font-family: $fonte-titulo;
+    font-size: 22px;
+    line-height: 1.15;
+    text-wrap: balance;
+
+    @include tela(computador) {
+      font-size: clamp(22px, 1.9vw, 27px);
+    }
+  }
+
+  // Serviços como etiquetas: deixam claro que estão dentro do grupo
+  &__servicos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__servico {
+    padding: 5px 12px;
+    border: 1px solid rgba($salvia, 0.45);
+    border-radius: $r-pill;
+    font-size: 13px;
+    line-height: 1.4;
+    transition: border-color 0.4s ease;
+  }
+
+  @include com-mouse {
+    &:hover &__servico {
+      border-color: rgba($salvia, 0.8);
+    }
+  }
+}

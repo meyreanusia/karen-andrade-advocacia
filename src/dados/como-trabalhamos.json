@@ -1,0 +1,22 @@
+{
+  "rotulo": "Como trabalhamos",
+  "titulo": "Um caminho claro, do primeiro contato ao resultado.",
+  "etapas": [
+    {
+      "titulo": "Primeiro contato",
+      "texto": "Você conta a sua situação pelo WhatsApp e agendamos a consulta."
+    },
+    {
+      "titulo": "Análise do caso",
+      "texto": "Avaliamos documentos e explicamos as possibilidades com clareza."
+    },
+    {
+      "titulo": "Estratégia",
+      "texto": "Definimos juntos o caminho mais adequado, com prazos e próximos passos."
+    },
+    {
+      "titulo": "Acompanhamento",
+      "texto": "Você é informado de cada movimentação até a conclusão do processo."
+    }
+  ]
+}

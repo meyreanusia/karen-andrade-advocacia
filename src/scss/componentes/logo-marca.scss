@@ -1,0 +1,11 @@
+.logo-marca {
+  display: block;
+  height: 100%;
+  line-height: 0;
+
+  :deep(svg) {
+    height: 100%;
+    width: auto;
+    aspect-ratio: 818 / 135;
+  }
+}

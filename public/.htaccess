@@ -1,0 +1,2 @@
+# Hospedagem Apache (cPanel): página inexistente volta para a raiz
+ErrorDocument 404 /404.html

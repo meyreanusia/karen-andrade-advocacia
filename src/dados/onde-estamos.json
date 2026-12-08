@@ -1,0 +1,15 @@
+{
+  "rotulo": "Onde estamos",
+  "titulo": "Escritório no Centro de Joinville.",
+  "observacao": "Atendimento presencial com hora marcada",
+  "mapa": {
+    "titulo": "Mapa com a localização do escritório Karen Andrade Advocacia",
+    "embed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3576.7701017815243!2d-48.85140172465834!3d-26.301551877016845!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47425d4871f460e7%3A0x7d51b12e35add263!2sKaren%20Andrade%20Advocacia!5e0!3m2!1spt-BR!2sbr!4v1796755556231!5m2!1spt-BR!2sbr",
+    "comoChegar": "https://www.google.com/maps/dir/?api=1&destination=Karen+Andrade+Advocacia%2C+R.+9+de+Mar%C3%A7o%2C+737+-+Centro%2C+Joinville+-+SC"
+  },
+  "botao": "Como chegar",
+  "icones": {
+    "endereco": "fa-solid fa-location-dot",
+    "horario": "fa-regular fa-clock"
+  }
+}

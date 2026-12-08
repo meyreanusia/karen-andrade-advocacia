@@ -1,0 +1,21 @@
+{
+  "rotulo": "Contato",
+  "titulo": "Vamos conversar sobre o seu caso.",
+  "apoio": "Mande uma mensagem pelo WhatsApp contando brevemente a sua situação. O retorno é feito para agendar o seu atendimento.",
+  "botao": "Conversar pelo WhatsApp",
+  "legal": {
+    "privacidade": {
+      "rotulo": "Privacidade",
+      "link": ""
+    },
+    "desenvolvedor": {
+      "nome": "Meyre Anusia",
+      "link": ""
+    }
+  },
+  "canais": {
+    "telefone": "Telefone e WhatsApp",
+    "email": "E-mail",
+    "horario": "Atendimento"
+  }
+}

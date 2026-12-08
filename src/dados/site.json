@@ -1,0 +1,37 @@
+{
+  "nome": "Karen Andrade Advocacia",
+  "whatsapp": {
+    "numero": "5547991843214",
+    "link": "https://wa.me/5547991843214",
+    "rotulo": "Fale no WhatsApp",
+    "icone": "fa-brands fa-whatsapp",
+    "exibicao": "(47) 99184-3214"
+  },
+  "endereco": {
+    "predio": "Edifício Turim",
+    "rua": "R. 9 de Março, 737",
+    "complemento": "Sala 204",
+    "bairro": "Centro",
+    "cidade": "Joinville",
+    "uf": "SC",
+    "cep": "89201-400"
+  },
+  "horario": "Segunda a sexta, das 9h às 18h",
+  "oab": [
+    "OAB/SE 13.482",
+    "OAB/SC 73.449-A"
+  ],
+  "redes": [
+    {
+      "nome": "Instagram",
+      "link": "",
+      "icone": "fa-brands fa-instagram"
+    },
+    {
+      "nome": "Facebook",
+      "link": "",
+      "icone": "fa-brands fa-facebook-f"
+    }
+  ],
+  "email": "karenandrade.advogada@gmail.com"
+}

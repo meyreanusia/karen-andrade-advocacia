@@ -1,0 +1,21 @@
+{
+  "links": [
+    {
+      "rotulo": "Sobre",
+      "destino": "#sobre"
+    },
+    {
+      "rotulo": "Áreas de atuação",
+      "destino": "#atuacao"
+    },
+    {
+      "rotulo": "Como trabalhamos",
+      "destino": "#como-trabalhamos"
+    },
+    {
+      "rotulo": "Contato",
+      "destino": "#contato"
+    }
+  ],
+  "secoesEscuras": ["sobre", "avaliacoes", "contato"]
+}

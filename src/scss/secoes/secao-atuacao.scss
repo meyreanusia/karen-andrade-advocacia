@@ -1,0 +1,122 @@
+// Áreas de atuação — fundo branco, 5 grupos de mesmo tamanho.
+// Celular: um cartão por linha. Tablet: 2 colunas. Computador: 3 por linha.
+
+.atuacao {
+  background: $branco;
+  padding-block: $secao-celular;
+
+  @include tela(computador) {
+    display: grid;
+    align-content: center;
+    min-height: 100svh;
+    padding-block: clamp(40px, 7vh, 96px);
+  }
+}
+
+// ---------- Cabeçalho ----------
+.atuacao__topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 32px;
+  margin-bottom: 32px;
+
+  @include tela(computador) {
+    margin-bottom: 32px;
+  }
+}
+
+.atuacao__rotulo {
+  color: $marrom;
+  margin-bottom: 20px;
+}
+
+.atuacao__titulo {
+  font-family: $fonte-titulo;
+  font-size: clamp(28px, 7.6vw, 34px);
+  line-height: 1.1;
+
+  @include tela(computador) {
+    font-size: clamp(36px, 3.4vw, 50px);
+  }
+}
+
+.atuacao__apoio {
+  max-width: 400px;
+  font-size: $texto-celular;
+  line-height: 1.65;
+
+  @include tela(computador) {
+    font-size: $texto-sm;
+  }
+}
+
+// ---------- Cartões ----------
+// Todos com a mesma largura e altura (linhas 1fr = altura do mais alto).
+.atuacao__grade {
+  display: grid;
+  gap: 14px;
+
+  @include tela(computador) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 20px;
+  }
+
+  // Computador: 3 por linha
+  @include tela(largo) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+// Se a quantidade de áreas for ímpar, o último cartão fica centralizado
+.atuacao__cartao {
+  @include tela(computador) {
+    &:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: calc(50% - 10px);
+    }
+  }
+
+  @include tela(largo) {
+    &:last-child:nth-child(odd) {
+      grid-column: auto;
+      justify-self: stretch;
+      width: auto;
+    }
+  }
+}
+
+// ---------- Chamada final ----------
+.atuacao__chamada {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 32px;
+
+  @include tela(computador) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 24px;
+  }
+
+  :deep(.botao) {
+    width: 100%;
+
+    @include tela(computador) {
+      width: auto;
+    }
+  }
+}
+
+.atuacao__chamada-texto {
+  font-size: $texto-celular;
+  line-height: 1.6;
+
+  @include tela(computador) {
+    font-size: $texto;
+  }
+}

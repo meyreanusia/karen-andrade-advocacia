@@ -1,0 +1,18 @@
+// Lato (texto) e Marcellus (títulos, provisória) vêm do @fontsource, importados em main.js.
+
+// ---------------------------------------------------------------
+// Quiche Sans Light — fonte OFICIAL dos títulos.
+// Os .ttf disponíveis hoje são versões de demonstração (61 caracteres:
+// sem acentos, sem ç e sem várias maiúsculas), por isso o site usa
+// a Marcellus até chegar o arquivo completo com licença para web.
+//
+// Quando chegar: coloque o .woff2 em src/assets/fonts/, descomente
+// o bloco abaixo e troque $fonte-titulo em abstratos/_variaveis.scss.
+// ---------------------------------------------------------------
+// @font-face {
+//   font-family: 'Quiche Sans';
+//   src: url('@/assets/fontes/QuicheSans-Light.woff2') format('woff2');
+//   font-weight: 300;
+//   font-style: normal;
+//   font-display: swap;
+// }

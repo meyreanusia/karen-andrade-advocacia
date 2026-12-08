@@ -1,0 +1,42 @@
+@use 'sass:map';
+@use 'variaveis' as *;
+
+// Mobile-first: escreva o estilo do celular e sobrescreva para telas maiores.
+// Uso: @include tela(computador) { ... }
+@mixin tela($tamanho) {
+  @media (min-width: map.get($pontos-quebra, $tamanho)) {
+    @content;
+  }
+}
+
+// Só na faixa do tablet (layout de computador em tela estreita: 768px a 1100px).
+// Uso: @include tablet { ... }
+@mixin tablet {
+  @media (min-width: map.get($pontos-quebra, computador)) and (max-width: map.get($pontos-quebra, largo) - 1px) {
+    @content;
+  }
+}
+
+// Respeita "reduzir movimento" do sistema.
+@mixin com-movimento {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}
+
+// Foco visível padrão
+@mixin foco($cor: currentColor) {
+  &:focus-visible {
+    outline: 2px solid $cor;
+    outline-offset: 3px;
+  }
+}
+
+// Hover só em aparelhos com mouse. No celular, o toque não deixa o
+// efeito "preso" no cartão depois de tocar.
+// Uso: @include com-mouse { &:hover { ... } }
+@mixin com-mouse {
+  @media (hover: hover) and (pointer: fine) {
+    @content;
+  }
+}
