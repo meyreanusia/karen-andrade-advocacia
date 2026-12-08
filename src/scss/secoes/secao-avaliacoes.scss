@@ -17,10 +17,11 @@
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 24px 32px;
-  margin-bottom: 32px;
+  gap: 16px 32px;
+  margin-bottom: 24px;
 
   @include tela(computador) {
+    gap: 24px 32px;
     margin-bottom: 56px;
   }
 }
@@ -43,31 +44,48 @@
 .avaliacoes__nota {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 16px;
+  gap: 5px;
+  padding: 5px 10px;
   background: $branco;
   color: $verde;
   border-radius: $r-pill;
   font-size: $aux;
   line-height: 1;
+
+  @include tela(computador) {
+    gap: 10px;
+    padding: 8px 16px;
+  }
 }
 
 .avaliacoes__google {
-  font-size: 14px;
+  font-size: 10px;
   color: $salvia;
+
+  @include tela(computador) {
+    font-size: 14px;
+  }
 }
 
 .avaliacoes__numero {
   font-family: $fonte-titulo;
-  font-size: 22px;
+  font-size: 14px;
   font-weight: 300;
+
+  @include tela(computador) {
+    font-size: 22px;
+  }
 }
 
 .avaliacoes__estrelas {
   display: inline-flex;
   gap: 2px;
   color: $marrom;
-  font-size: 11px;
+  font-size: 8px;
+
+  @include tela(computador) {
+    font-size: 11px;
+  }
 }
 
 .avaliacoes__total {
@@ -105,7 +123,7 @@
 }
 
 .avaliacoes__cartao {
-  flex: 0 0 min(270px, 76vw);
+  flex: 0 0 min(248px, 70vw);
   scroll-snap-align: start;
 
   // Tablet: dois cards por vez. Computador: três.
@@ -140,7 +158,8 @@
 
 .avaliacoes__link {
   gap: 6px;
-  font-size: 14px;
+  min-height: 40px;
+  font-size: 13px;
   color: $branco;
   // Sublinhado discreto: fino e translúcido
   text-decoration-color: rgba($branco, 0.45);
@@ -184,14 +203,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   padding: 0;
   border: 1px solid rgba($branco, 0.7);
   border-radius: $r-pill;
   background: transparent;
   color: $branco;
-  font-size: 15px;
+  font-size: 13px;
 
   @include tela(computador) {
     width: 52px;

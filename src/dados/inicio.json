@@ -10,12 +10,11 @@
     "destino": "#atuacao"
   },
   "foto": {
-    "caminho": "/imagens/inicio-provisoria.webp",
+    "caminho": "",
     "textoAlternativo": "Advogada sorrindo, de blazer preto",
     "provisoria": {
-      "titulo": "Foto profissional da Dra. Karen Andrade",
-      "descricao": "retrato vertical, fundo neutro"
-    },
-    "credito": "PROVISÓRIA — Annika Palmari / Unsplash (unsplash.com/photos/RIt88XBR3G0). Trocar pela foto da Karen."
+      "titulo": "Espaço reservado",
+      "descricao": "para foto da Dra. Karen Andrade"
+    }
   }
 }

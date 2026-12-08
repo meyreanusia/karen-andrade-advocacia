@@ -35,8 +35,11 @@
 // Hover só em aparelhos com mouse. No celular, o toque não deixa o
 // efeito "preso" no cartão depois de tocar.
 // Uso: @include com-mouse { &:hover { ... } }
+// any-hover: basta existir algum dispositivo que passe por cima (mouse, trackpad,
+// caneta). Mais confiável que "hover: hover" + "pointer: fine", que falha em
+// computadores com tela touch e no modo de dispositivo do navegador.
 @mixin com-mouse {
-  @media (hover: hover) and (pointer: fine) {
+  @media (any-hover: hover) {
     @content;
   }
 }

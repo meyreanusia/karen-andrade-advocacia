@@ -23,34 +23,31 @@
   ],
   "fotos": [
     {
-      "caminho": "/imagens/sobre-atendimento-provisoria.webp",
+      "caminho": "",
       "textoAlternativo": "Advogada explicando um documento a um cliente",
       "enquadramento": "63% center",
       "provisoria": {
-        "titulo": "Foto 1",
-        "descricao": "a Dra. Karen atendendo um cliente · vertical"
-      },
-      "credito": "PROVISÓRIA — Vitaly Gariev / Unsplash (unsplash.com/photos/2AOIg7Qvu8w). Trocar por foto da Karen."
+        "titulo": "Espaço reservado",
+        "descricao": "para foto da Dra. Karen Andrade"
+      }
     },
     {
-      "caminho": "/imagens/sobre-retrato-provisoria.webp",
+      "caminho": "",
       "textoAlternativo": "Retrato da Dra. Karen Andrade no escritório",
       "enquadramento": "center 30%",
       "provisoria": {
-        "titulo": "Foto 2",
-        "descricao": "retrato da Dra. Karen · luz natural"
-      },
-      "credito": "PROVISÓRIA — Zulfugar Karimov / Unsplash (unsplash.com/photos/W00KNqGWyJI). Trocar pelo retrato da Karen."
+        "titulo": "Espaço reservado",
+        "descricao": "para foto da Dra. Karen Andrade"
+      }
     },
     {
-      "caminho": "/imagens/sobre-caso-provisoria.webp",
+      "caminho": "",
       "textoAlternativo": "Dra. Karen analisando os documentos de um caso",
       "enquadramento": "35% center",
       "provisoria": {
-        "titulo": "Foto 3",
-        "descricao": "a Dra. Karen estudando um caso"
-      },
-      "credito": "PROVISÓRIA — Anastassia Anufrieva / Unsplash (unsplash.com/photos/ecHGTPfjNfA). Trocar por foto da Karen estudando um caso."
+        "titulo": "Espaço reservado",
+        "descricao": "para foto da Dra. Karen Andrade"
+      }
     }
   ]
 }
