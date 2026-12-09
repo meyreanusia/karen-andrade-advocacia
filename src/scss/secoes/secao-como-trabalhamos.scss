@@ -1,6 +1,6 @@
 // Como trabalhamos — fundo off-white, 4 etapas numeradas.
-// Celular: linha do tempo vertical. Tablet: 2 x 2.
-// Computador: 4 colunas com uma linha que liga os números.
+// Celular: linha do tempo vertical.
+// Tablet e computador: 4 colunas com uma linha que liga os números.
 //
 // Animação (sem depender do hover): quando a seção aparece, a linha verde
 // percorre as etapas e um pulso verde aparece em volta de cada número
@@ -10,6 +10,7 @@
 $marcador: 42px;
 $marcador-celular: 36px;
 $espaco-etapas: 48px;
+$espaco-etapas-tablet: 24px;
 $linha-atraso: 0.3s;   // espera antes de a linha começar
 $linha-duracao: 1.8s;  // tempo para ir do 1º ao 4º número
 $ciclo-passo: 2.5s;    // pulso contínuo: intervalo entre um número e o próximo
@@ -53,18 +54,23 @@ $ciclo: $ciclo-passo * 4; // tempo até o mesmo número pulsar de novo
 // ---------- Trilha (linha + etapas) ----------
 .como-trabalhamos__trilha {
   position: relative;
+  --espaco: #{$espaco-etapas};
+
+  @include tablet {
+    --espaco: #{$espaco-etapas-tablet};
+  }
 }
 
-// Linha horizontal: só no computador largo, do centro do 1º ao centro do 4º número
+// Linha horizontal: tablet e computador, do centro do 1º ao centro do 4º número
 .como-trabalhamos__linha {
   display: none;
 
-  @include tela(largo) {
+  @include tela(computador) {
     display: block;
     position: absolute;
     top: calc($marcador / 2);
     left: calc($marcador / 2);
-    width: calc((100% + $espaco-etapas) * 0.75);
+    width: calc((100% + var(--espaco)) * 0.75);
     height: 1px;
     background: $areia;
   }
@@ -91,12 +97,8 @@ $ciclo: $ciclo-passo * 4; // tempo até o mesmo número pulsar de novo
 
   @include tela(computador) {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 56px $espaco-etapas;
-  }
-
-  @include tela(largo) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 56px var(--espaco);
   }
 }
 
@@ -127,15 +129,11 @@ $ciclo: $ciclo-passo * 4; // tempo até o mesmo número pulsar de novo
     transform: scaleY(1);
   }
 
-  // Quando o pulso aparece: celular logo ao surgir na tela; tablet em sequência;
-  // computador junto com a chegada da linha verde
+  // Quando o pulso aparece: celular logo ao surgir na tela;
+  // tablet e computador junto com a chegada da linha verde
   --atraso: 0.35s;
 
   @include tela(computador) {
-    --atraso: calc(0.3s + var(--i) * 0.25s);
-  }
-
-  @include tela(largo) {
     --atraso: calc(#{$linha-atraso} + var(--i) * #{$linha-duracao} / 3);
   }
 
@@ -187,6 +185,12 @@ $ciclo: $ciclo-passo * 4; // tempo até o mesmo número pulsar de novo
       margin-top: 32px;
       font-size: 28px;
     }
+
+    // Tablet: menor para "Acompanhamento" caber na coluna de 768px
+    @include tablet {
+      margin-top: 24px;
+      font-size: clamp(18px, 2.3vw, 22px);
+    }
   }
 
   // Traço sálvia entre título e texto (só no computador)
@@ -211,6 +215,10 @@ $ciclo: $ciclo-passo * 4; // tempo até o mesmo número pulsar de novo
       margin-top: 0;
       max-width: 260px;
       font-size: $texto-sm;
+    }
+
+    @include tablet {
+      font-size: 14px;
     }
   }
 }
